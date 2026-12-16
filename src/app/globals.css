@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   DonaLink design tokens — see docs/DESIGN_SYSTEM.md
+   Green = reuse & sustainability. Warm neutrals keep it soft, not "admin".
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  --color-brand-50: #eef8f1;
+  --color-brand-100: #d7eedf;
+  --color-brand-200: #b2dcc1;
+  --color-brand-300: #84c49a;
+  --color-brand-400: #54a874;
+  --color-brand-500: #348c58;
+  --color-brand-600: #267446;
+  --color-brand-700: #205c3a;
+  --color-brand-800: #1c4a31;
+  --color-brand-900: #173d29;
+
+  --color-sand-50: #fafaf7;
+  --color-sand-100: #f3f2ec;
+  --color-sand-200: #e7e5db;
+  --color-sand-300: #d3d0c2;
+  --color-sand-400: #a6a393;
+  --color-sand-500: #777464;
+  --color-sand-600: #5a5849;
+  --color-sand-700: #45433a;
+  --color-sand-800: #2e2d26;
+  --color-sand-900: #1e1d19;
+
+  --color-warn-50: #fff7e6;
+  --color-warn-100: #ffecc2;
+  --color-warn-200: #ffd88a;
+  --color-warn-300: #f5bd54;
+  --color-warn-600: #a15c00;
+  --color-warn-700: #864b00;
+  --color-warn-800: #6b3c00;
+  --color-warn-900: #532f00;
+
+  --color-danger-50: #fdf0ee;
+  --color-danger-100: #fadcd7;
+  --color-danger-200: #f4b8ae;
+  --color-danger-300: #ea8d7e;
+  --color-danger-600: #b3321f;
+  --color-danger-700: #962a1a;
+  --color-danger-800: #7a2316;
+  --color-danger-900: #5f1b11;
+
+  --color-info-50: #eef5fb;
+  --color-info-100: #d9e9f6;
+  --color-info-200: #b4d3ec;
+  --color-info-300: #86b5dc;
+  --color-info-600: #1f5f99;
+  --color-info-700: #1a4f80;
+  --color-info-800: #164268;
+  --color-info-900: #11334f;
+
+  --radius-card: 1rem;
+}
+
+html {
+  font-size: 16.5px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-sand-50);
+  color: var(--color-sand-900);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Component classes. Tailwind v4: custom classes that other classes @apply must be @utility. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+}
+@utility btn-secondary {
+  @apply btn border border-sand-300 bg-white text-sand-800 hover:bg-sand-100;
+}
+@utility btn-ghost {
+  @apply btn text-brand-700 hover:bg-brand-50;
+}
+@utility btn-danger {
+  @apply btn bg-danger-600 text-white hover:bg-danger-700;
+}
+/* size modifier: important so it wins over .btn regardless of emit order */
+@utility btn-sm {
+  @apply min-h-9! rounded-lg! px-3! py-1.5! text-sm!;
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-sand-200 bg-white shadow-[0_1px_2px_rgba(30,29,25,0.04)];
+}
+
+@utility field {
+  @apply block min-h-11 w-full rounded-xl border border-sand-300 bg-white px-4 py-2.5 text-base text-sand-900 placeholder:text-sand-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 disabled:bg-sand-100;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-sand-800;
+}
+@utility hint {
+  @apply mt-1 text-sm text-sand-600;
+}
+@utility error-text {
+  @apply mt-1 text-sm font-medium text-danger-600;
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+@utility badge-green {
+  @apply badge bg-brand-100 text-brand-800;
+}
+@utility badge-sand {
+  @apply badge bg-sand-100 text-sand-700;
+}
+@utility badge-warn {
+  @apply badge bg-warn-50 text-warn-600;
+}
+@utility badge-danger {
+  @apply badge bg-danger-50 text-danger-600;
+}
+@utility badge-info {
+  @apply badge bg-info-50 text-info-600;
+}
+
+/* Leaflet tweaks (marker icons are pure CSS divIcons, no image assets) */
+.leaflet-container {
+  font-family: var(--font-sans);
+  border-radius: 1rem;
+}
+.dl-marker {
+  background: var(--color-brand-600);
+  color: #fff;
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.dl-marker.you {
+  background: var(--color-info-600);
+}
